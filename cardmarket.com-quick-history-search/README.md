@@ -25,7 +25,7 @@ Version 1.0.0 stores a lot more about every order, so the old local history is c
 When you visit https://www.cardmarket.com/en/Magic/Orders/Search?userType=buyer (or seller) or any other game's Order history search you'll have a Quick History Search box at the top. Search by any part of a product name, in buys, sells or both.
 
 ### My History tab
-Every product page gets a **My History** tab next to Info / Sell / Wants. `My History (+3/-1)` means you bought 3 and sold 1 copies of any version of that card (cancelled orders don't count). The tab lists every copy with its date, printing, condition, language, price, the other user and the order. Rows of the exact printing you are looking at are highlighted.
+Every product page gets a **My History** tab next to Info / Sell / Wants. `My History (+3/-1)` means you bought 3 and sold 1 copies of any version of that card (cancelled orders don't count). The tab lists every copy with its date, printing, condition, language, price, the other user and the order. Rows of the exact printing you are looking at are highlighted. Printing links keep the offer filters (seller country, language, condition, …) active on the current page.
 
 ### Syncing
 Your history is synced automatically at most once every 4 hours, when you open an Order history search page or a product page while logged in. Open orders (unpaid, paid, sent) are included and their status is kept up to date. Use **Sync now** to sync right away, e.g. after placing an order.

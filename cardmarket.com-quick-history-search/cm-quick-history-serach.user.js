@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Cardmarket.com Quick Order History Search
-// @version      1.0.0
+// @version      1.0.1
 // @description  Keeps a local browser database of all your cardmarket.com orders (every game): search your whole order history instantly, and see your buys and sells of a card in a "My History" tab on its product page.
 // @author       seven
 // @namespace    https://github.com/SevenIndirecto/tampermonkey-scripts/raw/refs/heads/master/cardmarket.com-quick-history-search/
@@ -682,7 +682,10 @@
         `);
     }
 
-    function renderHistoryTable(rows, { highlightProductId = null, showGame = false } = {}) {
+    /**
+     * @param {string} productQuery - appended to product links, e.g. the current page's offer filters "?language=1"
+     */
+    function renderHistoryTable(rows, { highlightProductId = null, showGame = false, productQuery = '' } = {}) {
         const { lang, prefix } = getPageContext();
         const showExtras = rows.some(row => row.extras?.length);
         const showStatus = rows.some(row => row.order.status !== STATUS_ARRIVED);
@@ -698,7 +701,7 @@
                 render: row => {
                     const name = escapeHtml(row.name);
                     const details = [row.expansionName, row.number && `#${row.number}`].filter(Boolean).join(' · ');
-                    return (row.productPath ? `<a href="/${lang}/${escapeHtml(row.productPath)}">${name}</a>` : name)
+                    return (row.productPath ? `<a href="/${lang}/${escapeHtml(row.productPath + productQuery)}">${name}</a>` : name)
                         + (details ? ` <span class="_cm-helper-muted">${escapeHtml(details)}</span>` : '');
                 },
             },
@@ -943,7 +946,11 @@
             }
             content = `
                 <div class="_cm-helper-summary">${summary}</div>
-                ${renderHistoryTable(rows, { highlightProductId: matchesVersions ? state.productId : null })}`;
+                ${renderHistoryTable(rows, {
+                    highlightProductId: matchesVersions ? state.productId : null,
+                    // Applying offer filters reloads the product page with them as GET params
+                    productQuery: window.location.search,
+                })}`;
         }
 
         const syncLines = await describeSyncState(state);
