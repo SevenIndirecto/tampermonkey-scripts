@@ -23,6 +23,13 @@ bought or sold recently is invisible until it arrives.
   needs a date range: Open without dates gives the alert "Invalid start date" and no
   `#StatusTable`. A 58-day Past buyer window returned 15 shipments on one page
   (`.pagination`: "15 Shipments Page 1 of 1"); the row date looks like "15.08.2026 11:00".
+- **A search shows 40 orders at most** (found 2026-12-15, after this design shipped): two
+  pages of 20. With more, `.pagination .total-count` reads "40+" ("Page 1 of 2+") and the
+  second page has no next, so walking the next page stops at 40 and the rest of the window
+  is never seen. The sells of 24 Jun to 21 Aug 2026 gave 40 rows without three orders that
+  show in a narrower range. A capped range has to be read again in halves. The date range
+  selects by the latest status change (`dateStatus=dateLastUpdated`), both ends included.
+  This build and sync, as written below, lose orders in busy windows.
 - **Order page item rows** (`.product-table > tbody > tr`) carry `data-article-id`,
   `-product-id`, `-amount`, `-name`, `-expansion`, `-expansion-name`, `-number`,
   `-rarity`, `-condition`, `-language`, `-price`, `-comment`. Example from order

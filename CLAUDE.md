@@ -37,6 +37,14 @@ re-check it against the live page before assuming the script is wrong.
   Singles?idWantslist=<id>` (+`&site=<n>` pagination); total is in `.pagination` text
   ("N Hits"); a zero-hit result drops the pagination bar and wantslist select but keeps
   an empty `#UserOffersTable`.
+- Order searches (`/en/<Game>/Orders/Search/Results?userType=buyer|seller&minDate=&maxDate=
+  &shipmentStatus=&site=<n>`, verified 2026-12-15 from cardmarket-helper) show **40 orders at
+  most**: two pages of 20. A search with more counts "40+" in `.pagination .total-count`
+  ("Page 1 of 2+"), its second page has no next, and the rest show only in a narrower date
+  range, so read a capped range again in halves. `minDate`/`maxDate` select by the order's
+  latest status change (the row date; the "Adjust Search" link says
+  `dateStatus=dateLastUpdated`), not when it was placed, both ends included. Quick History
+  follows only the next page, so it misses orders past the 40th in a busy 58-day window.
 - Cardmarket rules that matter for estimates: registered shipping is mandatory ≥ 25 €;
   shipping method is the cheapest one whose max value/weight covers the cart; prices on
   the help page include the packaging fee; non-eurozone prices are FX snapshots (~±3%).
