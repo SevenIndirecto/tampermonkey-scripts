@@ -91,7 +91,10 @@ plain JS, `@grant none`, `@match https://www.cardmarket.com/en/Magic/Stock/Offer
 - After a reload, the check came back from IndexedDB and drew all 20 rows of a page
   on one line each.
 - *Set* opened Cardmarket's Edit form with the sell price filled in and valid; closing
-  it changed nothing. Saving an edit, and the re-draw after it, are still to see.
+  it changed nothing.
+- Installed, the user's first *Set* and *Edit article* saved the sell price (0,29 € to
+  0,05 €): the row re-drew as at its sell price, and the stored check and the bar's
+  counts followed (49 flagged to 48).
 
 ## Not now
 
