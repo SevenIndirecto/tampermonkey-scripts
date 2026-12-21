@@ -31,8 +31,10 @@ re-check it against the live page before assuming the script is wrong.
   set by Bootstrap shortly *after* page load; parsing it is English-only, so `@match`
   should target `/en/` paths.
 - `www.cardmarket.com` localStorage can be completely full (a VWO analytics blob has
-  been seen occupying the entire quota) — scripts that cache must handle
-  `QuotaExceededError`, e.g. fall back to sessionStorage.
+  been seen occupying the entire quota: `_vwo_insights_conversions_…`, 5.2 MB on
+  2026-12-21) — scripts that cache must handle `QuotaExceededError`, e.g. fall back to
+  sessionStorage; data that must outlive the tab goes in IndexedDB (Quick History, Stock
+  Price Check).
 - The user-offers Wants filter is a plain GET param: `/en/Magic/Users/<seller>/Offers/
   Singles?idWantslist=<id>` (+`&site=<n>` pagination); total is in `.pagination` text
   ("N Hits"); a zero-hit result drops the pagination bar and wantslist select but keeps
